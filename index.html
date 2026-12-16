@@ -20,7 +20,7 @@ body{margin:0;overflow:hidden}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{50%{opacity:.35}}
 /* ---- Background layers: navy gradient + cursor bloom, hex lattice, particles, scan-lines ---- */
-#hg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx,70%) var(--my,25%),rgba(168,85,247,.11),transparent 65%),radial-gradient(ellipse 85% 65% at 50% -10%,#161c3a 0%,var(--bg2) 42%,var(--bg) 82%)}
+#hg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(150px circle at var(--mx,70%) var(--my,25%),rgba(168,85,247,.07),transparent 100%),radial-gradient(ellipse 85% 65% at 50% -10%,#161c3a 0%,var(--bg2) 42%,var(--bg) 82%)}
 #hx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 35%,#000 10%,transparent 80%);mask-image:radial-gradient(ellipse 75% 65% at 50% 35%,#000 10%,transparent 80%)}
 #hx i{position:absolute;inset:-90px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90'%3E%3Cpath d='M0 15L26 0L52 15M0 15V45M52 15V45M0 45L26 60L52 45M26 60V90' fill='none' stroke='%23a855f7' stroke-opacity='.17'/%3E%3C/svg%3E");background-size:52px 90px;animation:drift 36s linear infinite}
 @keyframes drift{to{transform:translate3d(52px,90px,0)}}
@@ -119,6 +119,44 @@ body{margin:0;overflow:hidden}
 @media(min-width:640px){.ring .ch{display:block}}
 a:focus-visible,button:focus-visible{outline:2px solid var(--p2);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+#hx.on i{display:none}
+#gc{position:absolute;inset:0;width:100%;height:100%}
+/* Project gallery + CV button */
+#pjs{display:flex;flex-direction:column;padding:5rem 0 3rem}
+#pjv{overscroll-behavior-x:contain;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:1.5rem;scrollbar-width:none;padding:28px 0;margin:1.5rem 0 .5rem;border-block:1px solid rgba(168,85,247,.12);background:rgba(124,58,237,.03)}
+#pjv::-webkit-scrollbar{display:none}
+#pjt{position:relative;display:flex;gap:20px;width:max-content;padding:0 1.5rem}
+.pjp{flex:0 0 min(78vw,350px);height:auto;scroll-snap-align:start;display:flex;flex-direction:column}
+.pjp .tile{aspect-ratio:auto;flex:none;height:clamp(110px,26vh,230px)}
+.pj-body{flex:1;min-height:0;overflow:hidden;border-radius:0 0 11px 11px}
+.pjp.off{display:none}
+.pjp h3{font-size:clamp(1.1rem,2vw,1.55rem)}.pjp p.mu{font-size:.95rem}
+.pjb,.pjn{font:500 11px 'DM Mono',monospace;letter-spacing:.08em;min-width:38px;height:38px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--bd);border-radius:8px;color:var(--mu);background:rgba(124,58,237,.06);cursor:pointer;transition:all .2s}
+.pjb:hover:not(:disabled),.pjn:hover{color:#fff;border-color:rgba(192,132,252,.6);box-shadow:0 0 16px rgba(168,85,247,.3)}
+.pjn.on{background:linear-gradient(135deg,var(--p3),var(--rd));border-color:rgba(216,180,254,.6);color:#fff;box-shadow:0 0 18px rgba(168,85,247,.5)}
+.pjb:disabled{opacity:.3;cursor:default}.pjn[hidden]{display:none}
+#mb{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+@media(min-width:900px){
+ #pjv{scroll-snap-type:none}
+ #pjt{gap:24px;padding:0 max(1.5rem,calc(50% - 32rem + 1.5rem))}
+ .pjp{flex-basis:min(70vw,640px)}
+ .pjh{display:none!important}
+}
+.pjh{align-self:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(192,132,252,.6);background:rgba(124,58,237,.2);color:#fff;font-size:22px;line-height:1;box-shadow:0 0 18px rgba(168,85,247,.5);cursor:pointer;animation:nudge 1.6s ease-in-out infinite;transition:opacity .3s}
+.pjh.gone{opacity:0;pointer-events:none}
+@keyframes nudge{50%{transform:translateX(6px)}}
+.cvb{border-color:rgba(192,132,252,.55);box-shadow:0 0 16px rgba(168,85,247,.22)}
+.cvb:hover{box-shadow:0 0 30px rgba(168,85,247,.55)}
+.cvb:hover svg{animation:dl .9s ease-in-out infinite}
+@keyframes dl{50%{transform:translateY(3px)}}
+/* 3D cylindrical carousel (desktop, motion allowed); strip above is the mobile / reduced-motion fallback */
+#pjv.d3{position:relative;overflow:hidden;height:500px;padding:0;scroll-snap-type:none;touch-action:pan-y}
+#pjv.d3 #pjt{position:absolute;inset:0;display:block;width:auto;padding:0;gap:0;perspective:1500px;perspective-origin:50% 45%}
+#pjv.d3 .pjp{position:absolute;left:50%;top:50%;flex:none;width:min(78vw,380px);height:430px;animation:none;backface-visibility:hidden;backdrop-filter:none;background:rgba(10,12,30,.92);transition:border-color .3s,box-shadow .35s;will-change:transform,opacity}
+#pjv.d3 .pjp.front{border-color:rgba(192,132,252,.6);box-shadow:0 0 44px rgba(124,58,237,.45)}
+#pjv.d3 .tile{height:110px}
+#pjv.d3 .pjp h3{font-size:1.05rem}#pjv.d3 .pjp p.mu{font-size:.85rem}
+#pjv.d3 ~ .pjh{display:none}
 </style>
 </head>
 <body>
@@ -171,6 +209,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--p2);outline-offset:
       <a href="robotics.html" class="btn b-r">Robotics Journey →</a>
       <a href="#projects" class="btn b-o">Explore Projects</a>
       <a href="#contact" class="btn b-o">Contact</a>
+      <a href="assets/documents/Ajinkya_Jawahire_CV.pdf" download="Ajinkya_Jawahire_CV.pdf" class="btn b-o cvb">Download CV <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M5 21h14"/></svg></a>
     </div>
   </div>
   <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 mu" aria-hidden="true">
@@ -201,47 +240,55 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--p2);outline-offset:
 
 <!-- Projects -->
 <section id="projects" class="sec">
-  <div class="max-w-5xl mx-auto px-6 py-24">
-    <p class="lbl mb-4 rv">02 — Work</p>
-    <h2 class="fd font-extrabold leading-tight mb-8 rv" style="font-size:clamp(1.9rem,4vw,2.9rem)">Selected <span class="rd">projects</span></h2>
-    <div class="flex gap-2 overflow-x-auto pb-3 mb-8 rv" role="group" aria-label="Filter projects" id="pills">
+  <div id="pj"><div id="pjs">
+    <div class="max-w-5xl mx-auto px-6 w-full">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-4">
+        <div><p class="lbl mb-3 rv">02 — Work</p>
+        <h2 class="fd font-extrabold leading-tight rv" style="font-size:clamp(1.6rem,3.2vw,2.4rem)">Selected <span class="rd">projects</span></h2></div>
+        <div class="flex flex-wrap items-center gap-2 rv" id="pjc" role="group" aria-label="Project navigation">
+          <button class="pjb" id="pjprev" aria-label="Previous project">←</button><button class="pjn" data-i="0" aria-label="Go to project 1">01</button><button class="pjn" data-i="1" aria-label="Go to project 2">02</button><button class="pjn" data-i="2" aria-label="Go to project 3">03</button><button class="pjn" data-i="3" aria-label="Go to project 4">04</button><button class="pjb" id="pjnext" aria-label="Next project">→</button>
+        </div>
+      </div>
+      <div class="flex gap-2 overflow-x-auto pb-3 mb-2 rv" role="group" aria-label="Filter projects" id="pills">
       <button class="pill on" data-f="all" aria-pressed="true">All</button>
       <button class="pill" data-f="uav" aria-pressed="false">UAV Systems</button>
       <button class="pill" data-f="ai" aria-pressed="false">Edge AI &amp; Computer Vision</button>
       <button class="pill" data-f="cfd" aria-pressed="false">Aerodynamics / CFD</button>
       <button class="pill" data-f="lead" aria-pressed="false">Leadership</button>
     </div>
-    <div class="grid md:grid-cols-2 gap-5" id="grid">
-      <article class="card proj" data-c="uav|ai" onclick="om(0)" tabindex="0" onkeydown="if(event.key==='Enter')om(0)">
+    </div>
+    <div id="pjv"><div id="pjt">
+<article class="card proj pjp" data-c="uav|ai" onclick="fo(0)" tabindex="0" onkeydown="if(event.key==='Enter')fo(0)">
         <div class="tile"><span>01</span><span class="fm text-[10px] mu">UAV · EDGE AI</span></div>
-        <div class="p-6"><div class="flex flex-wrap gap-2 mb-3"><span class="tag">ROS2</span><span class="tag">YOLOv8</span><span class="tag">LiDAR</span><span class="tag">RDK X5</span></div>
+        <div class="p-6 pj-body"><div class="flex flex-wrap gap-2 mb-3"><span class="tag">ROS2</span><span class="tag">YOLOv8</span><span class="tag">LiDAR</span><span class="tag">RDK X5</span></div>
         <h3 class="fd font-bold text-lg mb-2">Onboard Object Detection &amp; Avoidance Using Edge AI and Monocular Vision with LiDAR Support</h3>
         <p class="mu text-sm leading-relaxed">A complete autonomous UAV platform with real-time YOLOv8 detection (~30–38 FPS) and LiDAR-assisted obstacle avoidance.</p>
         <p class="fm text-xs rd mt-4">View details →</p></div>
       </article>
-      <article class="card proj" data-c="uav|cfd" onclick="om(1)" tabindex="0" onkeydown="if(event.key==='Enter')om(1)">
+<article class="card proj pjp" data-c="uav|cfd" onclick="fo(1)" tabindex="0" onkeydown="if(event.key==='Enter')fo(1)">
         <div class="tile"><span>02</span><span class="fm text-[10px] mu">UAV · AERODYNAMICS</span></div>
-        <div class="p-6"><div class="flex flex-wrap gap-2 mb-3"><span class="tag">SolidWorks</span><span class="tag">ANSYS Fluent</span><span class="tag">XFLR5</span><span class="tag">3D Printing</span></div>
+        <div class="p-6 pj-body"><div class="flex flex-wrap gap-2 mb-3"><span class="tag">SolidWorks</span><span class="tag">ANSYS Fluent</span><span class="tag">XFLR5</span><span class="tag">3D Printing</span></div>
         <h3 class="fd font-bold text-lg mb-2">Enhanced Lift Airfoil-Shaped Quadcopter Drone</h3>
         <p class="mu text-sm leading-relaxed">An airfoil-shaped UAV structure, designed and fabricated to explore lifting-body benefits in multirotor platforms.</p>
         <p class="fm text-xs rd mt-4">View details →</p></div>
       </article>
-      <article class="card proj" data-c="cfd" onclick="om(2)" tabindex="0" onkeydown="if(event.key==='Enter')om(2)">
+<article class="card proj pjp" data-c="cfd" onclick="fo(2)" tabindex="0" onkeydown="if(event.key==='Enter')fo(2)">
         <div class="tile"><span>03</span><span class="fm text-[10px] mu">CFD</span></div>
-        <div class="p-6"><div class="flex flex-wrap gap-2 mb-3"><span class="tag">ANSYS Fluent</span><span class="tag">SolidWorks</span></div>
+        <div class="p-6 pj-body"><div class="flex flex-wrap gap-2 mb-3"><span class="tag">ANSYS Fluent</span><span class="tag">SolidWorks</span></div>
         <h3 class="fd font-bold text-lg mb-2">CFD Analysis of Airfoil-Based UAV Configurations</h3>
         <p class="mu text-sm leading-relaxed">CFD studies on UAV airfoil configurations, with pressure and velocity contours used to evaluate aerodynamic performance.</p>
         <p class="fm text-xs rd mt-4">View details →</p></div>
       </article>
-      <article class="card proj" data-c="lead" onclick="om(3)" tabindex="0" onkeydown="if(event.key==='Enter')om(3)">
+<article class="card proj pjp" data-c="lead" onclick="fo(3)" tabindex="0" onkeydown="if(event.key==='Enter')fo(3)">
         <div class="tile"><span>★</span><span class="fm text-[10px] mu">LEADERSHIP</span></div>
-        <div class="p-6"><div class="flex flex-wrap gap-2 mb-3"><span class="tag">Chess</span><span class="tag">Captain</span><span class="tag">National Level</span></div>
+        <div class="p-6 pj-body"><div class="flex flex-wrap gap-2 mb-3"><span class="tag">Chess</span><span class="tag">Captain</span><span class="tag">National Level</span></div>
         <h3 class="fd font-bold text-lg mb-2">Chess Captain &amp; National-Level Player</h3>
         <p class="mu text-sm leading-relaxed">Team leadership and national-level competition, built on strategic thinking and decision-making under pressure.</p>
         <p class="fm text-xs rd mt-4">View details →</p></div>
       </article>
-    </div>
-  </div>
+    </div></div>
+    <button id="pjhint" class="pjh" aria-label="Scroll right for more projects">›</button>
+  </div></div>
 </section>
 
 <!-- Skills -->
@@ -301,7 +348,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--p2);outline-offset:
       </form>
       <div class="space-y-5 rv">
         <a href="mailto:ajinkyajawahire@gmail.com" class="card block p-5"><p class="fm text-xs mu mb-1">EMAIL</p><p class="text-sm">ajinkyajawahire@gmail.com</p></a>
-        <a href="tel:+918600859387" class="card block p-5"><p class="fm text-xs mu mb-1">PHONE</p><p class="text-sm">+91 8600859387</p></a>
+        <a href="https://github.com/Ajinkya314159" target="_blank" rel="noopener noreferrer" class="card block p-5"><p class="fm text-xs mu mb-1">GITHUB</p><p class="text-sm">github.com/Ajinkya314159</p></a>
+        <a href="https://www.linkedin.com/in/ajinkya-jawahire-1b2975250/" target="_blank" rel="noopener noreferrer" class="card block p-5"><p class="fm text-xs mu mb-1">LINKEDIN</p><p class="text-sm">linkedin.com/in/ajinkya-jawahire</p></a>
         <a href="robotics.html" class="card block p-5"><p class="fm text-xs rd mb-1">NEXT</p><p class="text-sm">Robotics Journey →</p></a>
       </div>
     </div>
@@ -372,8 +420,41 @@ function send(e){e.preventDefault();const f=e.target.elements;
  /* Scroll percentage readout in the viewport frame */
  const sc=$('#scroll'),pct=$('#pct');
  sc.addEventListener('scroll',()=>{const m=sc.scrollHeight-sc.clientHeight;pct.textContent=String(Math.round(m?sc.scrollTop/m*100:0)).padStart(3,'0')},{passive:true});
- /* Cursor bloom */
- if(matchMedia('(hover:hover)').matches&&!rm){let q=0;const hg=$('#hg');addEventListener('pointermove',e=>{if(q)return;q=requestAnimationFrame(()=>{q=0;hg.style.setProperty('--mx',e.clientX+'px');hg.style.setProperty('--my',e.clientY+'px')})},{passive:true})}
+ /* Gravitational grid: hex lattice redrawn on a canvas and bent toward the cursor (fine pointers only; the CSS lattice #hx i stays as fallback) */
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!rm){
+  const hx=$('#hx'),g=document.createElement('canvas'),cx=g.getContext&&g.getContext('2d');
+  if(cx){
+   g.id='gc';hx.appendChild(g);hx.classList.add('on');
+   const hg=$('#hg'),R=210,T0=performance.now(),SG=[[0,15,26,0],[26,0,52,15],[0,15,0,45],[0,45,26,60],[26,60,52,45],[26,60,26,90]];
+   let W,H,D,mx=0,my=0,lx=0,ly=0,s=0,st=0,last=0,raf=0,tm=0,seen=0;
+   const warp=(x,y)=>{const dx=x-lx,dy=y-ly,k=1-.55*s*Math.exp(-(dx*dx+dy*dy)/(R*R));return [lx+dx*k,ly+dy*k]};
+   function draw(t){
+    const ox=(t-T0)/36000*52%52,oy=(t-T0)/36000*90%90,p=new Path2D,L=R*2.4;
+    cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
+    for(let j=-1;j*90<H+90;j++)for(let i=-1;i*52<W+52;i++){
+     const bx=i*52+ox,by=j*90+oy;
+     for(const e of SG){
+      const x1=bx+e[0],y1=by+e[1],x2=bx+e[2],y2=by+e[3];
+      if(s<.01||Math.hypot((x1+x2)/2-lx,(y1+y2)/2-ly)>L){p.moveTo(x1,y1);p.lineTo(x2,y2);continue}
+      let q=warp(x1,y1);p.moveTo(q[0],q[1]);
+      for(let n=1;n<=4;n++){q=warp(x1+(x2-x1)*n/4,y1+(y2-y1)*n/4);p.lineTo(q[0],q[1])}
+     }}
+    cx.lineWidth=1;cx.strokeStyle='rgba(168,85,247,.17)';cx.stroke(p);
+    if(s>.01){const gr=cx.createRadialGradient(lx,ly,0,lx,ly,R*1.1);gr.addColorStop(0,'rgba(216,180,254,'+.5*s+')');gr.addColorStop(1,'rgba(216,180,254,0)');cx.strokeStyle=gr;cx.stroke(p)}
+   }
+   function tick(t){raf=0;const dt=Math.min(t-(last||t-16),64),a=1-Math.exp(-dt/110);last=t;
+    lx+=(mx-lx)*a;ly+=(my-ly)*a;s+=(st-s)*(1-Math.exp(-dt/240));
+    draw(t);if(seen){hg.style.setProperty('--mx',lx+'px');hg.style.setProperty('--my',ly+'px')}
+    if(document.hidden)return;
+    if(Math.abs(mx-lx)>.2||Math.abs(my-ly)>.2||Math.abs(st-s)>.004)raf=requestAnimationFrame(tick);else{last=0;tm=setTimeout(kick,70)}}
+   function kick(){if(!raf){clearTimeout(tm);raf=requestAnimationFrame(tick)}}
+   function fit(){D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;g.width=W*D;g.height=H*D;kick()}
+   addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx=e.clientX;my=e.clientY;if(!seen){lx=mx;ly=my;seen=1}st=1;kick()},{passive:true});
+   document.documentElement.addEventListener('pointerleave',()=>{st=0;kick()});
+   document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+   addEventListener('resize',fit);fit();
+  }
+ }
  /* Drifting purple particles (paused when tab hidden) */
  const c=$('#pc'),x=c.getContext('2d');let w,h,d,P=[],run=false;
  function size(){d=Math.min(devicePixelRatio||1,2);w=c.width=innerWidth*d;h=c.height=innerHeight*d;
@@ -384,6 +465,58 @@ function send(e){e.preventDefault();const f=e.target.elements;
   if(!rm&&!document.hidden)requestAnimationFrame(frame);else run=false}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!rm&&!run){run=true;frame()}});
  addEventListener('resize',size);size();run=!rm;frame();
+})();
+</script>
+<script>
+/* Project gallery: 3D cylindrical carousel on desktop; native snap strip on mobile / reduced motion. Over the band, the wheel always rotates the carousel (never the page or card text). */
+(function(){
+ const vw=$('#pjv'),tr=$('#pjt'),pp=$$('.pjp'),ns=$$('.pjn'),pv=$('#pjprev'),nx=$('#pjnext'),hint=$('#pjhint'),mo=$('#mo'),mb=$('#mb');
+ const rq=matchMedia('(prefers-reduced-motion:reduce)'),wq=matchMedia('(min-width:900px)'),STEP=42,mod=(a,n)=>((a%n)+n)%n;
+ let d3=false,V=[],pos=0,tgt=0,R=560,raf=0,lt=0,acc=0,wt=0,wl=0,dx0=null,moved=0,cur=-1,maxX=0,padL=0,xs=[],last=0,st0=0,flip=0,nf=0,tm=0;
+ const off=p=>p.classList.contains('off'),vis=()=>pp.filter(p=>!off(p));
+ function setCur(i){if(i===cur)return;cur=i;ns.forEach((n,k)=>{n.classList.toggle('on',k===i);n.setAttribute('aria-current',k===i)});const k=V.indexOf(pp[i]);pv.disabled=d3?V.length<2:k<=0;nx.disabled=d3?V.length<2:k>=V.length-1}
+ /* 3D: card k sits on a horizontal circle at angle (k-pos)*STEP; transform = position on circle + rotateY */
+ function render(){const n=V.length;V.forEach((p,k)=>{let d=mod(k-pos,n);if(d>n/2)d-=n;const a=Math.abs(d),th=d*STEP*Math.PI/180,op=a<1?1-.45*a:Math.max(0,.55*(1.8-a)/.8);
+   p.style.transform='translate(-50%,-50%) translate3d('+R*Math.sin(th)+'px,0,'+(-R*(1-Math.cos(th)))+'px) rotateY('+d*STEP+'deg)';
+   p.style.opacity=op;p.style.zIndex=Math.round(100-a*20);p.style.visibility=op<.02?'hidden':'visible';p.classList.toggle('front',a<.35)});
+  setCur(pp.indexOf(V[mod(Math.round(pos),n)]))}
+ function tick(t){raf=0;const dt=Math.min(t-(lt||t-16),64);lt=t;pos+=(tgt-pos)*(1-Math.exp(-dt/130));if(Math.abs(tgt-pos)<.002)pos=tgt;render();if(pos!==tgt)raf=requestAnimationFrame(tick);else lt=0}
+ function kick(){if(!raf)raf=requestAnimationFrame(tick)}
+ /* Strip fallback */
+ function upd(){const x=vw.scrollLeft;let b=0,bd=1e9;pp.forEach((p,i)=>{if(off(p))return;const d=Math.abs(x-xs[i]);if(d<=bd){bd=d;b=i}});setCur(b);hint.classList.toggle('gone',maxX<8||x>40)}
+ function layout(reset){
+  V=vis();d3=wq.matches&&!rq.matches;vw.classList.toggle('d3',d3);ns.forEach((n,k)=>n.hidden=off(pp[k]));cur=-1;
+  if(d3){R=(V[0]?V[0].offsetWidth:380)*1.45;if(reset)pos=tgt=0;else{pos=tgt=mod(Math.round(tgt),V.length)}render()}
+  else{pp.forEach(p=>{p.style.transform=p.style.opacity=p.style.visibility=p.style.zIndex='';p.classList.remove('front')});
+   padL=parseFloat(getComputedStyle(tr).paddingLeft)||0;maxX=Math.max(0,tr.offsetWidth-vw.clientWidth);xs=pp.map(p=>Math.min(Math.max(p.offsetLeft-padL,0),maxX));if(reset)vw.scrollLeft=0;upd()}}
+ function go(i){const p=pp[i];if(!p||off(p))return;
+  if(d3){const k=V.indexOf(p);let d=mod(k-tgt,V.length);if(d>V.length/2)d-=V.length;tgt+=d;kick()}
+  else vw.scrollTo({left:xs[i],behavior:rq.matches?'auto':'smooth'})}
+ function step(d){if(d3){tgt+=d;kick()}else{const k=V.indexOf(pp[cur])+d;if(V[k])go(pp.indexOf(V[k]))}}
+ vw.addEventListener('wheel',e=>{if(!d3||e.ctrlKey)return;e.preventDefault();
+  const d=(Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX)*(e.deltaMode===1?16:1),t=performance.now();
+  if(t-wl>220)acc=0;wl=t;acc+=d;
+  if(Math.abs(acc)>=(t-wt<900?120:40)&&t-wt>380){step(acc>0?1:-1);acc=0;wt=t}},{passive:false});
+ vw.addEventListener('pointerdown',e=>{dx0=e.pointerType==='mouse'?null:e.clientX;moved=0});
+ vw.addEventListener('pointerup',e=>{if(d3&&dx0!=null&&Math.abs(e.clientX-dx0)>50){step(e.clientX<dx0?1:-1);moved=1;setTimeout(()=>moved=0,60)}dx0=null});
+ vw.addEventListener('click',e=>{const p=e.target.closest('.pjp');if(!p)return;if(moved){e.stopPropagation();return}if(d3&&!p.classList.contains('front')){e.stopPropagation();go(pp.indexOf(p))}},true);
+ vw.addEventListener('focusin',e=>{const p=e.target.closest('.pjp');if(p&&d3&&!nf&&!p.classList.contains('front'))go(pp.indexOf(p))});
+ $('#pj').addEventListener('keydown',e=>{if(d3&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&!e.target.matches('input,textarea')){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
+ vw.addEventListener('scroll',()=>{if(!d3)upd()},{passive:true});
+ hint.onclick=()=>step(1);pv.onclick=()=>step(-1);nx.onclick=()=>step(1);ns.forEach((n,i)=>n.onclick=()=>go(i));
+ $$('.pill').forEach(b=>b.addEventListener('click',()=>layout(true)));
+ /* Focus overlay: reuses #mo/#mb/#mc; the card expands into the modal and the button opens the existing details via om(i) */
+ function fl(p){const a=p.getBoundingClientRect(),c=mb.getBoundingClientRect();mb.style.transformOrigin='0 0';mb.style.transform='translate('+(a.left-c.left)+'px,'+(a.top-c.top)+'px) scale('+a.width/c.width+','+a.height/c.height+')'}
+ window.fo=function(i){const p=pp[i];clearTimeout(tm);
+  $('#mc').innerHTML='<div class="flex flex-wrap gap-2 mb-4">'+P[i].g.map(x=>'<span class="tag">'+x+'</span>').join('')+'</div><h2 id="mt" class="fd font-bold text-xl mb-4 leading-snug">'+P[i].t+'</h2><p class="mu text-sm leading-relaxed mb-7">'+p.querySelector('p.mu').textContent+'</p><button class="btn b-r" onclick="om('+i+')">View project details</button>';
+  st0=S.scrollTop;last=i;flip=1;mb.style.transition='none';mb.style.transform='';mo.classList.add('open');fl(p);mb.getBoundingClientRect();
+  mb.style.transition='';mb.style.transform='';mb.querySelector('button').focus({preventScroll:true})};
+ window.cm=function(){if(!mo.classList.contains('open'))return;const p=flip&&pp[last];
+  if(p&&p.offsetParent)fl(p);
+  mo.classList.remove('open');flip=0;tm=setTimeout(()=>{mb.style.transform='';mb.style.transformOrigin=''},480);
+  if(p){if(Math.abs(S.scrollTop-st0)>2)S.scrollTo({top:st0,behavior:'instant'});nf=1;p.focus({preventScroll:true});nf=0}};
+ addEventListener('resize',()=>layout());rq.addEventListener('change',()=>layout(true));wq.addEventListener('change',()=>layout(true));
+ addEventListener('load',()=>layout());if(document.fonts)document.fonts.ready.then(()=>layout());layout(true);
 })();
 </script>
 </body>
